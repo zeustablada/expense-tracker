@@ -1,72 +1,92 @@
-# Project: Expense Tracker - Installment 5
+# Expense Tracker - Installment 6: Every Job a Function
 # Author: Zeus Zyrix Z. Tablada
 
-print("========================================")
-print("\tEXPENSE TRACKER")
-print("\tKnow where your money goes.")
-print("========================================")
 
-name = input("What`s your name? ")
-tax_percent = float(input("Tax rate %? "))
-budget = float(input("Your budget? "))
+def print_banner():
+    """Print the program banner."""
+    print("=" * 40)
+    print("\t\tEXPENSE TRACKER")
+    print("\tKnow where your money goes.")
+    print("=" * 40)
 
-print(f"Welcome, {name}!\n")
 
-subtotal = 0
-count = 0
+def print_menu():
+    """Print the main menu."""
+    print("\nMAIN MENU")
+    print("\t[1] Add an expense")
+    print("\t[2] View all expenses (Coming soon)")
+    print("\t[3] Show total spent")
+    print("\t[4] Exit")
 
-print("\nMAIN MENU")
-print("  [1] Add an expense")
-print("  [2] View all expenses (Coming soon)")
-print("  [3] Show total spent")
-print("  [4] Exit")
 
-while True:
-    choice = input("Choose 1-4: ")
+def print_footer(name):
+    """Say goodbye to the user and print the footer."""
+    print(f"Goodbye, {name}!")
+    print("-" * 40)
+    print("Made by: Zeus Zyrix Z. Tablada | Installment 6")
+    print("=" * 40)
 
-    if choice == "1":
-        amount = float(input("Amount? "))
-        subtotal += amount
-        count += 1
 
-        if amount > 200:
-            print(" are you sure?")
-            print(" Huge expense")
-        elif amount > 100:
-            print(" Big expense")
-        elif amount > 50:
-            print(" Moderate expense")
-        else:
-            print(" Small expense")
+def calculate_tax(subtotal, tax_percent):
+    """Return the tax on a subtotal."""
+    return subtotal * tax_percent / 100
 
-    elif choice == "2":
-        print("Coming soon: the tracker can't remember each item yet.")
 
-    elif choice == "3":
-        tax = subtotal * (tax_percent / 100)
-        total = subtotal + tax
+def size_message(amount):
+    """Return the size message for an expense amount."""
+    if amount > 200:
+        return "Huge expense - are you sure?"
+    elif amount > 100:
+        return "Big expense."
+    elif amount > 50:
+        return "Moderate expense."
+    return "Small expense."
 
-        print(f"Expenses:\t{count}")
-        print(f"Subtotal:\t${subtotal}")
-        print(f"Tax ({tax_percent}%):\t${tax}")
-        print(f"Grand total:\t${total}")
 
-        if total > budget:
-            over_amount = total - budget
-            print(f"Over budget by ${over_amount}!")
-        elif total > budget * 0.9:
-            left_amount = budget - total
-            print(f"Careful: only ${left_amount} left.")
-        else:
-            left_amount = budget - total
-            print(f"Within budget. ${left_amount} left.")
-
-    elif choice == "4":
-        print(f"Goodbye, {name}!")
-        print("----------------------------------------")
-        print(f"Made by: Tablada\t|\tInstallment 5")
-        print("========================================")
-        break
-
+def show_total(subtotal, count, tax_percent, budget):
+    """Print the count, totals and budget verdict."""
+    tax = calculate_tax(subtotal, tax_percent)
+    total = subtotal + tax
+    left = budget - total
+    print(f"Expenses:\t{count}")
+    print(f"Subtotal:\t${subtotal:.2f}")
+    print(f"Tax ({tax_percent}%):\t${tax:.2f}")
+    print(f"Grand total:\t${total:.2f}")
+    if total > budget:
+        print(f"Over budget by ${-left:.2f}!")
+    elif total > budget * 0.9:
+        print(f"Careful: only ${left:.2f} left.")
     else:
-        print("Invalid choice. Please choose 1, 2, 3, or 4.")
+        print(f"Within budget. ${left:.2f} left.")
+
+
+def main():
+    """Run the whole tracker."""
+    print_banner()
+    name = input("What's your name? ")
+    tax_percent = float(input("Tax rate %? "))
+    budget = float(input("Your budget? "))
+    print(f"Welcome, {name}!")
+
+    subtotal = 0
+    count = 0
+    choice = ""
+    while choice != "4":
+        print_menu()
+        choice = input("Choose 1-4: ")
+        if choice == "1":
+            amount = float(input("Amount? "))
+            subtotal += amount
+            count += 1
+            print(f"  {size_message(amount)}")
+        elif choice == "2":
+            print("Coming soon: the tracker can't remember each item yet.")
+        elif choice == "3":
+            show_total(subtotal, count, tax_percent, budget)
+        elif choice == "4":
+            print_footer(name)
+        else:
+            print("Invalid choice. Please choose 1, 2, 3, or 4.")
+
+
+main()
